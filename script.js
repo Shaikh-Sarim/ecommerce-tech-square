@@ -97,6 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setActiveNavLink();
   setupWishlist();
   animateOnScroll();
+  checkUserAuth();
 });
 
 // Update cart count from localStorage
@@ -134,3 +135,111 @@ document.querySelectorAll('a[href*=".html"]').forEach(link => {
     }
   });
 });
+
+// ============================================
+// AUTHENTICATION FUNCTIONS
+// ============================================
+
+// Check user authentication status and update nav
+function checkUserAuth() {
+  const user = JSON.parse(localStorage.getItem('user'));
+  const authNav = document.getElementById('authNav');
+  const userNav = document.getElementById('userNav');
+  
+  if (!authNav || !userNav) return; // Elements don't exist on all pages
+  
+  if (user) {
+    // User is logged in
+    authNav.style.display = 'none';
+    userNav.style.display = 'flex';
+    document.getElementById('userName').textContent = user.first_name || 'User';
+  } else {
+    // User is not logged in
+    authNav.style.display = 'flex';
+    userNav.style.display = 'none';
+  }
+  
+  // Update cart count
+  updateCartCount();
+}
+
+// Handle login form submission
+function handleLoginSubmit(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  
+  // Show loading state
+  const btn = event.target.querySelector('button');
+  const originalText = btn.textContent;
+  btn.textContent = 'Signing in...';
+  btn.disabled = true;
+  
+  // Simulate API call
+  setTimeout(() => {
+    // For demo: accept test credentials or any valid email
+    if (email === 'customer@techsquare.pk' && password === 'customer123') {
+      // Test account
+      localStorage.setItem('user', JSON.stringify({
+        id: 1,
+        email: email,
+        first_name: 'Customer',
+        last_name: 'User',
+        role: 'customer'
+      }));
+    } else {
+      // Accept any email for demo purposes
+      localStorage.setItem('user', JSON.stringify({
+        id: Math.random(),
+        email: email,
+        first_name: email.split('@')[0],
+        last_name: 'User',
+        role: 'customer'
+      }));
+    }
+    
+    localStorage.setItem('token', 'test-token-' + Date.now());
+    
+    showToast('✅ Logged in successfully!');
+    setTimeout(() => {
+      window.location.href = 'index.html';
+    }, 1000);
+  }, 500);
+}
+
+// Handle logout
+function logout() {
+  localStorage.removeItem('user');
+  localStorage.removeItem('token');
+  showToast('👋 Logged out!');
+  setTimeout(() => {
+    window.location.href = 'index.html';
+  }, 1000);
+}
+
+// Update cart count
+function updateCartCount() {
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const cartCountEl = document.getElementById('cartCount');
+  if (cartCountEl) {
+    cartCountEl.textContent = totalItems;
+  }
+}
+
+// Add to cart with proper cart object
+function addToCartProper(productId) {
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const existingItem = cart.find(item => item.id === productId);
+  
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ id: productId, quantity: 1 });
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+  showToast('✓ Added to cart!');
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - TechSquare</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--bg) 0%, #1a1a2e 100%);
+      padding: 20px;
+    }
+    
+    .login-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+      animation: slideInUp 0.6s ease-out;
+    }
+    
+    .login-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .login-header h1 {
+      font-size: 28px;
+      margin: 0;
+      background: linear-gradient(135deg, var(--accent), #ff6b9d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .login-header p {
+      color: var(--text2);
+      margin: 8px 0 0 0;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text1);
+      font-weight: 500;
+      font-size: 14px;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text1);
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+    
+    .login-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent), #ff6b9d);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-top: 10px;
+    }
+    
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+    }
+    
+    .signup-link {
+      text-align: center;
+      margin-top: 20px;
+      color: var(--text2);
+      font-size: 14px;
+    }
+    
+    .signup-link a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    
+    .signup-link a:hover {
+      color: #ff6b9d;
+    }
+    
+    .back-home {
+      text-align: center;
+      margin-top: 20px;
+    }
+    
+    .back-home a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    
+    .back-home a:hover {
+      color: #ff6b9d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>Welcome Back</h1>
+      <p>Login to TechSquare</p>
+    </div>
+    
+    <form id="loginForm" onsubmit="handleLoginSubmit(event)">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="your@email.com" 
+          required
+        >
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="••••••••" 
+          required
+        >
+      </div>
+      
+      <button type="submit" class="login-btn">Sign In</button>
+    </form>
+    
+    <div class="signup-link">
+      Don't have an account? <a href="signup.html">Sign up here</a>
+    </div>
+    
+    <div class="back-home">
+      <a href="index.html">← Back to Home</a>
+    </div>
+    
+    <!-- Test Credentials Info -->
+    <div style="background: rgba(255,107,107,0.1); border-left: 3px solid var(--accent); padding: 12px; border-radius: 4px; margin-top: 20px; font-size: 12px; color: var(--text2);">
+      <strong>Test Account:</strong><br>
+      Email: customer@techsquare.pk<br>
+      Password: customer123
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function handleLoginSubmit(event) {
+  event.preventDefault();
+  
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
+  
+  // Show loading state
+  const btn = event.target.querySelector('button');
+  const originalText = btn.textContent;
+  btn.textContent = 'Signing in...';
+  btn.disabled = true;
+  
+  // Simulate API call
+  setTimeout(() => {
+    const testEmail = 'customer@techsquare.pk';
+    const testPassword = 'customer123';
+    
+    if (email === testEmail && password === testPassword) {
+      // Store user data
+      localStorage.setItem('user', JSON.stringify({
+        id: 1,
+        email: email,
+        first_name: 'Customer',
+        role: 'customer'
+      }));
+      localStorage.setItem('token', 'test-token-123');
+      
+      showToast('✅ Login successful!');
+      setTimeout(() => {
+        window.location.href = 'index.html';
+      }, 1000);
+    } else {
+      showToast('❌ Invalid credentials. Use test account above.');
+      btn.textContent = originalText;
+      btn.disabled = false;
+    }
+  }, 500);
+}
+</script>
+
+</body>
+</html>

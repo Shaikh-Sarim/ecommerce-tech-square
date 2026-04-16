@@ -20,7 +20,22 @@
       <li><a href="about.html">About</a></li>
     </ul>
     <div class="nav-right">
-      <div class="cart-btn" onclick="showToast('🛒 Cart opened!')">🛒<span class="cart-count" id="cartCount">0</span></div>
+      <div class="cart-btn" onclick="window.location.href='cart.html'">🛒<span class="cart-count" id="cartCount">0</span></div>
+      <div id="authNav" style="display: flex; gap: 10px; align-items: center;">
+        <a href="login.html" style="color: var(--text1); text-decoration: none; font-weight: 500; transition: 0.3s;" 
+           onmouseover="this.style.color='var(--accent)'" 
+           onmouseout="this.style.color='var(--text1)'">Sign In</a>
+        <a href="signup.html" style="padding: 8px 16px; background: linear-gradient(135deg, var(--accent), #ff6b9d); border-radius: 6px; color: white; text-decoration: none; font-weight: 600; transition: 0.3s;"
+           onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 5px 15px rgba(255, 107, 107, 0.3)'"
+           onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Sign Up</a>
+      </div>
+      <div id="userNav" style="display: none; align-items: center; gap: 15px;">
+        <span id="userName" style="color: var(--accent); font-weight: 600;"></span>
+        <a href="profile.html" style="color: var(--text1); text-decoration: none; font-weight: 500;">Profile</a>
+        <button onclick="logout()" style="padding: 8px 16px; background: transparent; border: 1px solid var(--border); border-radius: 6px; color: var(--text1); cursor: pointer; transition: 0.3s; font-weight: 600;"
+                onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--accent)'"
+                onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text1)'">Logout</button>
+      </div>
       <button class="btn-nav" onclick="showToast('Redirecting to Daraz...')">Shop on Daraz</button>
     </div>
   </div>

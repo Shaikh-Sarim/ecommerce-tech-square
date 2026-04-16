@@ -37,8 +37,8 @@ export async function signup(req: AuthRequest, res: Response): Promise<void> {
     // Create JWT token
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET || 'secret',
-      { expiresIn: process.env.JWT_EXPIRE || '7d' }
+      process.env.JWT_SECRET || 'secret-key-default',
+      { expiresIn: '7d' } as any
     );
 
     // Create cart for new user
@@ -87,8 +87,8 @@ export async function login(req: AuthRequest, res: Response): Promise<void> {
     // Create token
     const token = jwt.sign(
       { id: user.id, email: user.email, role: user.role },
-      process.env.JWT_SECRET || 'secret',
-      { expiresIn: process.env.JWT_EXPIRE || '7d' }
+      process.env.JWT_SECRET || 'secret-key-default',
+      { expiresIn: '7d' } as any
     );
 
     res.json({

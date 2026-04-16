@@ -4,8 +4,11 @@ import { AuthRequest } from '../middleware/auth';
 
 export async function getReviews(req: AuthRequest, res: Response): Promise<void> {
   try {
-    const { productId, page = 1, limit = 10 } = req.query;
-    const offset = (parseInt(page as string) - 1) * parseInt(limit as string);
+    const { productId: productIdStr = '0', page = '1', limit = '10' } = req.query;
+    const productId = parseInt(productIdStr as string) || 0;
+    const pageNum = parseInt(page as string) || 1;
+    const limitNum = parseInt(limit as string) || 10;
+    const offset = (pageNum - 1) * limitNum;
 
     const result = await query(
       `SELECT r.*, u.first_name, u.last_name
@@ -14,7 +17,7 @@ export async function getReviews(req: AuthRequest, res: Response): Promise<void>
        WHERE r.product_id = $1
        ORDER BY r.created_at DESC
        LIMIT $2 OFFSET $3`,
-      [productId, limit, offset]
+      [productId, limitNum, offset]
     );
 
     const countResult = await query('SELECT COUNT(*) FROM reviews WHERE product_id = $1', [productId]);
@@ -28,8 +31,8 @@ export async function getReviews(req: AuthRequest, res: Response): Promise<void>
       reviews: result.rows,
       total: parseInt(countResult.rows[0].count),
       avgRating: parseFloat(avgResult.rows[0].avg_rating || 0),
-      page: parseInt(page as string),
-      limit: parseInt(limit as string)
+      page: pageNum,
+      limit: limitNum
     });
   } catch (error) {
     console.error('Get reviews error:', error);

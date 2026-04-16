@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - TechSquare</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .profile-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    
+    .profile-header {
+      margin-bottom: 40px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 20px;
+    }
+    
+    .profile-header h1 {
+      font-size: 32px;
+      margin: 0;
+    }
+    
+    .profile-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+    }
+    
+    .card-title {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: var(--text1);
+    }
+    
+    .profile-field {
+      margin-bottom: 20px;
+    }
+    
+    .field-label {
+      font-size: 12px;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    
+    .field-value {
+      font-size: 16px;
+      color: var(--text1);
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    
+    .field-value.editable:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .btn-edit {
+      flex: 1;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--accent), #ff6b9d);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .btn-edit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+    }
+    
+    .btn-logout {
+      flex: 1;
+      padding: 12px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text1);
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .btn-logout:hover {
+      background: var(--border);
+    }
+    
+    .orders-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 30px;
+      grid-column: 1 / -1;
+    }
+    
+    .order-card {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 15px;
+    }
+    
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+    }
+    
+    .order-id {
+      font-weight: 600;
+      color: var(--accent);
+    }
+    
+    .order-status {
+      padding: 4px 12px;
+      background: var(--accent)20;
+      color: var(--accent);
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    
+    .order-details {
+      color: var(--text2);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .empty-orders {
+      text-align: center;
+      color: var(--text2);
+      padding: 40px;
+    }
+    
+    @media (max-width: 768px) {
+      .profile-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .button-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="profile-container">
+  <div class="profile-header">
+    <h1>👤 My Profile</h1>
+  </div>
+  
+  <div id="loginPrompt" style="display: none; text-align: center; padding: 40px;">
+    <h2 style="color: var(--accent); margin-bottom: 15px;">Please login to view profile</h2>
+    <p style="color: var(--text2); margin-bottom: 25px;">You need to be logged in to access your profile and order history.</p>
+    <a href="login.html" style="display: inline-block; padding: 12px 30px; background: linear-gradient(135deg, var(--accent), #ff6b9d); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; transition: 0.3s;"
+       onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 10px 20px rgba(255, 107, 107, 0.3)'"
+       onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'">Sign In</a>
+  </div>
+  
+  <div id="profileContent" style="display: none;">
+    <div class="profile-content">
+      <!-- Personal Info Card -->
+      <div class="profile-card">
+        <div class="card-title">Personal Information</div>
+        
+        <div class="profile-field">
+          <div class="field-label">First Name</div>
+          <input type="text" id="firstName" class="field-value" readonly>
+        </div>
+        
+        <div class="profile-field">
+          <div class="field-label">Last Name</div>
+          <input type="text" id="lastName" class="field-value" readonly>
+        </div>
+        
+        <div class="profile-field">
+          <div class="field-label">Email</div>
+          <input type="email" id="email" class="field-value" readonly>
+        </div>
+      </div>
+      
+      <!-- Contact Info Card -->
+      <div class="profile-card">
+        <div class="card-title">Contact Information</div>
+        
+        <div class="profile-field">
+          <div class="field-label">Phone Number</div>
+          <input type="tel" id="phone" class="field-value" readonly>
+        </div>
+        
+        <div class="profile-field">
+          <div class="field-label">Account Status</div>
+          <input type="text" class="field-value" value="Active" readonly>
+        </div>
+        
+        <div class="button-group">
+          <button class="btn-edit" onclick="toggleEditMode()">Edit Profile</button>
+          <button class="btn-logout" onclick="logout()">Logout</button>
+        </div>
+      </div>
+      
+      <!-- Orders Section -->
+      <div class="orders-section">
+        <div class="card-title">Order History</div>
+        <div id="ordersContainer">
+          <div class="empty-orders">
+            <p>No orders yet</p>
+            <p style="margin-top: 10px;"><a href="index.html" style="color: var(--accent); text-decoration: none;">Start shopping →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+let isEditMode = false;
+
+function loadProfile() {
+  const user = JSON.parse(localStorage.getItem('user'));
+  const loginPrompt = document.getElementById('loginPrompt');
+  const profileContent = document.getElementById('profileContent');
+  
+  if (!user) {
+    loginPrompt.style.display = 'block';
+    profileContent.style.display = 'none';
+    return;
+  }
+  
+  loginPrompt.style.display = 'none';
+  profileContent.style.display = 'block';
+  
+  // Load user data
+  document.getElementById('firstName').value = user.first_name || '';
+  document.getElementById('lastName').value = user.last_name || '';
+  document.getElementById('email').value = user.email || '';
+  document.getElementById('phone').value = user.phone || '';
+  
+  // Load orders from localStorage
+  loadOrders();
+}
+
+function loadOrders() {
+  // Get orders from localStorage (would come from API in production)
+  const orders = JSON.parse(localStorage.getItem('orders')) || [];
+  const container = document.getElementById('ordersContainer');
+  
+  if (orders.length === 0) {
+    container.innerHTML = `
+      <div class="empty-orders">
+        <p>No orders yet</p>
+        <p style="margin-top: 10px;"><a href="index.html" style="color: var(--accent); text-decoration: none;">Start shopping →</a></p>
+      </div>
+    `;
+    return;
+  }
+  
+  container.innerHTML = orders.map(order => `
+    <div class="order-card">
+      <div class="order-header">
+        <div class="order-id">Order #${order.id || Math.random().toString(36).substr(2, 9)}</div>
+        <div class="order-status">${order.status || 'Pending'}</div>
+      </div>
+      <div class="order-details">
+        <p><strong>Date:</strong> ${new Date(order.date || Date.now()).toLocaleDateString()}</p>
+        <p><strong>Total:</strong> PKR ${(order.total || 0).toLocaleString()}</p>
+        <p><strong>Items:</strong> ${order.items || 0} item(s)</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleEditMode() {
+  isEditMode = !isEditMode;
+  const fields = document.querySelectorAll('.field-value');
+  const btn = event.target;
+  
+  if (isEditMode) {
+    fields.forEach(field => {
+      if (field.id !== 'email') {
+        field.readOnly = false;
+        field.classList.add('editable');
+      }
+    });
+    btn.textContent = 'Save Changes';
+    btn.style.background = 'linear-gradient(135deg, #4a9d83, #2ecc71)';
+  } else {
+    // Save changes
+    const user = {
+      ...JSON.parse(localStorage.getItem('user')),
+      first_name: document.getElementById('firstName').value,
+      last_name: document.getElementById('lastName').value,
+      phone: document.getElementById('phone').value
+    };
+    localStorage.setItem('user', JSON.stringify(user));
+    
+    fields.forEach(field => {
+      field.readOnly = true;
+      field.classList.remove('editable');
+    });
+    btn.textContent = 'Edit Profile';
+    btn.style.background = 'linear-gradient(135deg, var(--accent), #ff6b9d)';
+    showToast('✅ Profile updated!');
+  }
+}
+
+// Load profile on page load
+document.addEventListener('DOMContentLoaded', loadProfile);
+</script>
+
+</body>
+</html>

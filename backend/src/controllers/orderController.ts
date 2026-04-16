@@ -5,15 +5,17 @@ import { AuthRequest } from '../middleware/auth';
 export async function getOrders(req: AuthRequest, res: Response): Promise<void> {
   try {
     const userId = req.user?.id;
-    const { page = 1, limit = 10 } = req.query;
-    const offset = (parseInt(page as string) - 1) * parseInt(limit as string);
+    const { page = '1', limit = '10' } = req.query;
+    const pageNum = parseInt(page as string) || 1;
+    const limitNum = parseInt(limit as string) || 10;
+    const offset = (pageNum - 1) * limitNum;
 
     const result = await query(
       `SELECT * FROM orders
        WHERE user_id = $1
        ORDER BY created_at DESC
        LIMIT $2 OFFSET $3`,
-      [userId, limit, offset]
+      [userId, limitNum, offset]
     );
 
     const countResult = await query('SELECT COUNT(*) FROM orders WHERE user_id = $1', [userId]);
@@ -21,8 +23,8 @@ export async function getOrders(req: AuthRequest, res: Response): Promise<void> 
     res.json({
       data: result.rows,
       total: parseInt(countResult.rows[0].count),
-      page: parseInt(page as string),
-      limit: parseInt(limit as string)
+      page: pageNum,
+      limit: limitNum
     });
   } catch (error) {
     console.error('Get orders error:', error);

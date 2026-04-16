@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechSquare - Electronics & Gadgets Shop</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Tech<span>Square</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="electronics.html">Electronics</a></li>
+      <li><a href="fashion.html">Fashion</a></li>
+      <li><a href="deals.html">Deals</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="showToast('🛒 Cart opened!')">🛒<span class="cart-count" id="cartCount">0</span></div>
+      <button class="btn-nav" onclick="showToast('Redirecting to Daraz...')">Shop on Daraz</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag"><span></span> Now on Daraz · Fast Delivery</div>
+      <h1>Premium Tech,<br><em>Unreal</em> Prices</h1>
+      <p class="hero-sub">Your one-stop shop for electronics, gadgets, fashion, and more — curated on Instagram, delivered through Daraz.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToProducts()">Shop Now ↗</button>
+        <button class="btn-outline" onclick="showToast('Opening Instagram...')">Follow on Instagram</button>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">12K+</div><div class="stat-label">Happy Customers</div></div>
+        <div><div class="stat-num">500+</div><div class="stat-label">Products Listed</div></div>
+        <div><div class="stat-num">4.9★</div><div class="stat-label">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-big">
+        <div class="product-icon">🎧</div>
+        <div class="product-name">Sony WH-1000XM5</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Noise Cancelling Headphones</div>
+        <div class="product-price-row">
+          <div class="price">Rs 48,000</div>
+          <div class="badge-daraz">On Daraz</div>
+        </div>
+      </div>
+      <div class="hero-cards-row">
+        <div class="mini-card">
+          <div class="product-icon">📱</div>
+          <div class="product-name">iPhone 15 Pro</div>
+          <div class="price">Rs 3,20,000</div>
+        </div>
+        <div class="mini-card">
+          <div class="product-icon">⌚</div>
+          <div class="product-name">Apple Watch S9</div>
+          <div class="price">Rs 95,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DARAZ BANNER -->
+<div class="daraz-banner">
+  <div class="daraz-inner">
+    <div class="daraz-text">
+      <div class="daraz-icon">🔶</div>
+      <div>
+        <div class="daraz-headline">Official Daraz Partner Store</div>
+        <div class="daraz-sub">All orders fulfilled through Daraz for secure payment & fast delivery</div>
+      </div>
+    </div>
+    <div class="daraz-features">
+      <div class="daraz-feat"><span>✓</span> Secure Payments</div>
+      <div class="daraz-feat"><span>✓</span> 7-Day Returns</div>
+      <div class="daraz-feat"><span>✓</span> Nationwide Delivery</div>
+      <div class="daraz-feat"><span>✓</span> Daraz Buyer Protection</div>
+    </div>
+    <button class="btn-daraz" onclick="showToast('Visiting Daraz store...')">Visit Daraz Store →</button>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Browse</div>
+        <h2>Shop by Category</h2>
+      </div>
+      <button class="see-all" onclick="showToast('Loading all categories...')">See all →</button>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card active" onclick="filterCat(this,'all')">
+        <span class="cat-emoji">⚡</span>
+        <div class="cat-name">All Products</div>
+        <div class="cat-count">320+ items</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'electronics')">
+        <span class="cat-emoji">💻</span>
+        <div class="cat-name">Electronics</div>
+        <div class="cat-count">180+ items</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'fashion')">
+        <span class="cat-emoji">👟</span>
+        <div class="cat-name">Fashion</div>
+        <div class="cat-count">60+ items</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'home')">
+        <span class="cat-emoji">🏠</span>
+        <div class="cat-name">Home & Lifestyle</div>
+        <div class="cat-count">45+ items</div>
+      </div>
+      <div class="cat-card" onclick="filterCat(this,'beauty')">
+        <span class="cat-emoji">✨</span>
+        <div class="cat-name">Beauty</div>
+        <div class="cat-count">35+ items</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Featured</div>
+        <h2>Trending Now</h2>
+      </div>
+      <button class="see-all">View all →</button>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active" onclick="setFilter(this)">All</div>
+      <div class="filter-chip" onclick="setFilter(this)">Best Sellers</div>
+      <div class="filter-chip" onclick="setFilter(this)">New Arrivals</div>
+      <div class="filter-chip" onclick="setFilter(this)">On Sale</div>
+      <div class="filter-chip" onclick="setFilter(this)">Under Rs 10,000</div>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-img">
+          🎧
+          <div class="prod-badges">
+            <span class="badge-hot">HOT</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Sony</div>
+          <div class="prod-name">WH-1000XM5 Headphones</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 48,000</span>
+              <span class="prod-old">Rs 58,000</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.9 · 214 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          ⌚
+          <div class="prod-badges">
+            <span class="badge-new">NEW</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Apple</div>
+          <div class="prod-name">Apple Watch Series 9</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 95,000</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.8 · 189 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          📸
+          <div class="prod-badges">
+            <span class="badge-sale">-20%</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">GoPro</div>
+          <div class="prod-name">HERO 12 Black Action Cam</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 72,000</span>
+              <span class="prod-old">Rs 90,000</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.7 · 98 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          🖥️
+          <div class="prod-badges">
+            <span class="badge-hot">HOT</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Samsung</div>
+          <div class="prod-name">Galaxy Tab S9 Ultra</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 2,10,000</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.9 · 321 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          👟
+          <div class="prod-badges">
+            <span class="badge-new">NEW</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Nike</div>
+          <div class="prod-name">Air Max 270 Sneakers</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 18,500</span>
+              <span class="prod-old">Rs 22,000</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.6 · 145 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          🎮
+          <div class="prod-badges">
+            <span class="badge-sale">-15%</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Sony</div>
+          <div class="prod-name">DualSense Controller PS5</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 12,500</span>
+              <span class="prod-old">Rs 14,700</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.8 · 267 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          💡
+          <div class="prod-badges">
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Philips Hue</div>
+          <div class="prod-name">Smart LED Starter Kit</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 8,900</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.5 · 88 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">
+          🔋
+          <div class="prod-badges">
+            <span class="badge-hot">HOT</span>
+            <div class="wishlist-btn">🤍</div>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="prod-brand">Anker</div>
+          <div class="prod-name">200W GaN Charger Pro</div>
+          <div class="prod-footer">
+            <div>
+              <span class="prod-price">Rs 6,200</span>
+            </div>
+            <button class="prod-add" onclick="addToCart(event)">+</button>
+          </div>
+          <div class="prod-rating"><span>★</span> 4.9 · 503 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="features-inner">
+    <div style="text-align:center;margin-bottom:8px"><div class="section-label" style="justify-content:center;display:flex">Why TechSquare</div></div>
+    <h2 style="text-align:center">Shop with Confidence</h2>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🔒</div>
+        <div class="feat-title">Secure via Daraz</div>
+        <div class="feat-desc">All payments processed through Daraz's encrypted payment gateway. Your money is always protected.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🚚</div>
+        <div class="feat-title">Nationwide Delivery</div>
+        <div class="feat-desc">Fast shipping across all of Pakistan through Daraz Logistics. Track your order in real time.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">↩️</div>
+        <div class="feat-title">Easy Returns</div>
+        <div class="feat-desc">Not satisfied? Return within 7 days hassle-free with full buyer protection.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📱</div>
+        <div class="feat-title">Instagram Previews</div>
+        <div class="feat-desc">Follow us on Instagram to see products in action before you buy. Real unboxings, real reviews.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM CTA -->
+<section class="insta-section">
+  <div class="insta-inner">
+    <div class="insta-card">
+      <div>
+        <span class="insta-icon">📸</span>
+        <div class="insta-title">See it on Instagram First</div>
+        <p class="insta-sub">We post daily unboxings, deals, and exclusive drops on our Instagram. Follow us to never miss a hot deal.</p>
+        <div class="insta-actions">
+          <button class="btn-primary" onclick="showToast('Opening Instagram...')">Follow @TechSquarePK ↗</button>
+          <button class="btn-outline" onclick="showToast('Viewing reels...')">Watch Reels</button>
+        </div>
+      </div>
+      <div class="insta-posts">
+        <div class="insta-post">📱</div>
+        <div class="insta-post">🎧</div>
+        <div class="insta-post">💻</div>
+        <div class="insta-post">⌚</div>
+        <div class="insta-post">🎮</div>
+        <div class="insta-post">🔌</div>
+        <div class="insta-post">📸</div>
+        <div class="insta-post">🖥️</div>
+        <div class="insta-post">🎒</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Tech<span>Square</span></span>
+        <p class="footer-desc">Pakistan's most trusted Instagram store for electronics and lifestyle products. Powered by Daraz.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('Instagram')">📸</div>
+          <div class="social-btn" onclick="showToast('WhatsApp')">💬</div>
+          <div class="social-btn" onclick="showToast('Daraz')">🔶</div>
+          <div class="social-btn" onclick="showToast('TikTok')">🎵</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="electronics.html">Electronics</a></li>
+          <li><a href="fashion.html">Fashion</a></li>
+          <li><a href="#">Home & Living</a></li>
+          <li><a href="#">Beauty</a></li>
+          <li><a href="index.html">All Products</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Order on Daraz</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">WhatsApp Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About TechSquare</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Daraz Store</a></li>
+          <li><a href="#">Wholesale</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 TechSquare. All rights reserved.</div>
+      <div class="footer-daraz">In collaboration with <strong>Daraz Pakistan</strong> 🔶</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deals & Discounts - TechSquare</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Tech<span>Square</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="electronics.html">Electronics</a></li>
+      <li><a href="fashion.html">Fashion</a></li>
+      <li><a href="deals.html">Deals</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="showToast('🛒 Cart opened!')">🛒<span class="cart-count" id="cartCount">0</span></div>
+      <button class="btn-nav" onclick="showToast('Redirecting to Daraz...')">Shop on Daraz</button>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section style="background: linear-gradient(135deg, #d4634e 0%, #8a3e35 100%); padding: 80px 5%; border-bottom: 1px solid var(--border); animation: slideInDown 0.6s ease-out; text-align: center;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="font-size: 48px; margin-bottom: 16px; animation: float 3s ease-in-out infinite;">🔥</div>
+    <h1 style="font-size: clamp(28px, 4vw, 56px); margin: 16px 0; color: white; animation: zoomIn 0.6s ease-out;">Mega Deals & Discounts</h1>
+    <p style="color: rgba(255,255,255,0.9); font-size: 18px; max-width: 600px; margin: 0 auto;">Save big on thousands of products. Limited time offers on your favorite brands!</p>
+  </div>
+</section>
+
+<!-- COUNTDOWN TIMER -->
+<section style="background: var(--surface); padding: 30px 5%; border-bottom: 1px solid var(--border);">
+  <div style="max-width: 1200px; margin: 0 auto; text-align: center;">
+    <p style="color: var(--text2); margin-bottom: 16px;">⏰ Flash Sale Ends In:</p>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 300px; margin: 0 auto;">
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+        <div style="font-size: 28px; font-weight: 700; color: var(--gold);">12</div>
+        <div style="font-size: 11px; color: var(--text3); margin-top: 4px;">HOURS</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+        <div style="font-size: 28px; font-weight: 700; color: var(--gold);">34</div>
+        <div style="font-size: 11px; color: var(--text3); margin-top: 4px;">MINS</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+        <div style="font-size: 28px; font-weight: 700; color: var(--gold);">56</div>
+        <div style="font-size: 11px; color: var(--text3); margin-top: 4px;">SECS</div>
+      </div>
+      <div style="background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px;">
+        <div style="font-size: 28px; font-weight: 700; color: var(--daraz);">🔥</div>
+        <div style="font-size: 11px; color: var(--text3); margin-top: 4px;">LIVE</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="products-section">
+  <div class="products-inner">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Hot Deals</div>
+        <h2>Biggest Discounts</h2>
+      </div>
+      <button class="see-all" onclick="showToast('Loading more deals...')">See all →</button>
+    </div>
+    <div class="filter-row">
+      <div class="filter-chip active" onclick="setFilter(this)">All Deals</div>
+      <div class="filter-chip" onclick="setFilter(this)">40%+ Off</div>
+      <div class="filter-chip" onclick="setFilter(this)">Electronics</div>
+      <div class="filter-chip" onclick="setFilter(this)">Fashion</div>
+      <div class="filter-chip" onclick="setFilter(this)">Ending Soon</div>
+    </div>
+    <div class="products-grid">
+      <div class="prod-card">
+        <div class="prod-img">🎧<div class="prod-badges"><span class="badge-sale">-50%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">JBL</div>
+          <div class="prod-name">Wireless Earbuds Pro</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 8,500</span><span class="prod-old">Rs 18,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.8 · 678 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">📱<div class="prod-badges"><span class="badge-sale">-35%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Xiaomi</div>
+          <div class="prod-name">Redmi Note 13</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 35,000</span><span class="prod-old">Rs 54,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.7 · 453 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">⌨️<div class="prod-badges"><span class="badge-sale">-40%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Mechanical Keys</div>
+          <div class="prod-name">RGB Gaming Keyboard</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 6,000</span><span class="prod-old">Rs 10,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.9 · 389 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">⌚<div class="prod-badges"><span class="badge-sale">-45%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Smartwatch</div>
+          <div class="prod-name">Fitness Tracker Pro</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 5,500</span><span class="prod-old">Rs 10,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.7 · 567 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">👕<div class="prod-badges"><span class="badge-sale">-60%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Premium Apparel</div>
+          <div class="prod-name">Cotton T-Shirt Bundle</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 2,000</span><span class="prod-old">Rs 5,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.6 · 234 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">🎮<div class="prod-badges"><span class="badge-sale">-25%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Gaming</div>
+          <div class="prod-name">Game Pass Ultimate</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 4,500</span><span class="prod-old">Rs 6,000</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.9 · 678 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">💡<div class="prod-badges"><span class="badge-sale">-55%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Lamps</div>
+          <div class="prod-name">Smart LED Bulbs (4-Pack)</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 3,250</span><span class="prod-old">Rs 7,500</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.8 · 432 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+      <div class="prod-card">
+        <div class="prod-img">🔊<div class="prod-badges"><span class="badge-sale">-38%</span><div class="wishlist-btn">🤍</div></div></div>
+        <div class="prod-body">
+          <div class="prod-brand">Audio</div>
+          <div class="prod-name">Portable Bluetooth Speaker</div>
+          <div class="prod-footer"><div><span class="prod-price">Rs 4,150</span><span class="prod-old">Rs 6,700</span></div><button class="prod-add" onclick="addToCart(event)">+</button></div>
+          <div class="prod-rating"><span>★</span> 4.7 · 321 reviews</div>
+          <div class="prod-daraz-row"><span class="prod-daraz-label">Available on</span><span class="prod-daraz-badge">DARAZ</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section style="background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 100%); padding: 60px 5%; text-align: center; color: #000;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="font-size: 36px; margin-bottom: 12px;">Don't Miss Out! 🎁</h2>
+    <p style="font-size: 16px; margin-bottom: 24px; opacity: 0.9;">Subscribe to get alerts on flash sales and exclusive deals</p>
+    <div style="display: flex; gap: 12px; max-width: 400px; margin: 0 auto;">
+      <input type="email" placeholder="Enter your email" style="flex: 1; padding: 12px 16px; border: none; border-radius: 40px; font-size: 14px; background: rgba(255,255,255,0.2); color: #000; border: 1px solid rgba(0,0,0,0.1);">
+      <button onclick="showToast('✓ Subscribed to deals!')" style="background: #000; color: var(--gold); border: none; padding: 12px 28px; border-radius: 40px; font-weight: 700; cursor: pointer; font-family: Syne; white-space: nowrap;">Subscribe</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Tech<span>Square</span></span>
+        <p class="footer-desc">Your one-stop shop for amazing deals on tech and fashion.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('Instagram')">📸</div>
+          <div class="social-btn" onclick="showToast('WhatsApp')">💬</div>
+          <div class="social-btn" onclick="showToast('Daraz')">🔶</div>
+          <div class="social-btn" onclick="showToast('TikTok')">🎵</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="electronics.html">Electronics</a></li>
+          <li><a href="fashion.html">Fashion</a></li>
+          <li><a href="index.html">All Products</a></li>
+          <li><a href="deals.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Order on Daraz</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Daraz Store</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 TechSquare. All rights reserved.</div>
+      <div class="footer-daraz">In collaboration with <strong>Daraz Pakistan</strong> 🔶</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About TechSquare - Our Story</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">Tech<span>Square</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="electronics.html">Electronics</a></li>
+      <li><a href="fashion.html">Fashion</a></li>
+      <li><a href="deals.html">Deals</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="cart-btn" onclick="showToast('🛒 Cart opened!')">🛒<span class="cart-count" id="cartCount">0</span></div>
+      <button class="btn-nav" onclick="showToast('Redirecting to Daraz...')">Shop on Daraz</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section style="background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%); padding: 80px 5%; border-bottom: 1px solid var(--border);">
+  <div style="max-width: 1200px; margin: 0 auto; animation: fadeInUp 0.6s ease-out;">
+    <div class="section-label" style="display: flex;">Our Story</div>
+    <h1 style="font-size: clamp(28px, 4vw, 52px); margin: 16px 0; line-height: 1.2;">Welcome to TechSquare</h1>
+    <p style="color: var(--text2); font-size: 18px; max-width: 600px; line-height: 1.7;">Pakistan's trusted destination for premium electronics and fashion. We make quality shopping accessible to everyone.</p>
+  </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<section style="padding: 80px 5%;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; margin-bottom: 100px;">
+      <div style="animation: slideInLeft 0.6s ease-out;">
+        <h2 style="font-size: 36px; margin-bottom: 20px;">Our Mission</h2>
+        <p style="color: var(--text2); font-size: 16px; line-height: 1.8; margin-bottom: 16px;">
+          We believe everyone deserves access to quality products at great prices. TechSquare was founded with a simple mission: to make premium electronics and fashion affordable and accessible to everyone in Pakistan.
+        </p>
+        <p style="color: var(--text2); font-size: 16px; line-height: 1.8;">
+          Through our partnership with Daraz, we ensure every purchase is secure, fast, and hassle-free. We're not just a store — we're your trusted shopping companion.
+        </p>
+        <div style="display: flex; gap: 16px; margin-top: 32px;">
+          <button class="btn-primary" onclick="showToast('Following Instagram...')">Follow Us ↗</button>
+          <button class="btn-outline" onclick="showToast('Visiting Daraz...')">Visit Daraz Store</button>
+        </div>
+      </div>
+      <div style="animation: slideInRight 0.6s ease-out;">
+        <div style="background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%); border: 1px solid var(--border2); border-radius: 20px; padding: 40px; text-align: center; position: relative; overflow: hidden;">
+          <div style="font-size: 80px; margin-bottom: 16px;">🚀</div>
+          <h3 style="font-size: 24px; margin-bottom: 8px;">Founded in 2023</h3>
+          <p style="color: var(--text2); margin-bottom: 20px;">Quickly became Pakistan's most trusted online store</p>
+          <div style="position: absolute; top: -50px; right: -50px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; margin-bottom: 100px; animation: zoomIn 0.6s ease-out;">
+      <div style="text-align: center; margin-bottom: 48px;">
+        <h2 style="font-size: 32px;">Our Impact</h2>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;">
+        <div style="text-align: center;">
+          <div style="font-family: Syne; font-size: 48px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">50K+</div>
+          <div style="color: var(--text2); font-size: 14px;">Happy Customers</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-family: Syne; font-size: 48px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">2K+</div>
+          <div style="color: var(--text2); font-size: 14px;">Products Available</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-family: Syne; font-size: 48px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">100K+</div>
+          <div style="color: var(--text2); font-size: 14px;">Orders Delivered</div>
+        </div>
+        <div style="text-align: center;">
+          <div style="font-family: Syne; font-size: 48px; font-weight: 700; color: var(--gold); margin-bottom: 8px;">4.8★</div>
+          <div style="color: var(--text2); font-size: 14px;">Average Rating</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VALUES -->
+    <div style="margin-bottom: 100px;">
+      <h2 style="font-size: 36px; text-align: center; margin-bottom: 48px;">Our Values</h2>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; transition: all 0.3s ease; cursor: pointer; animation: fadeInUp 0.6s ease-out;">
+          <div style="font-size: 48px; margin-bottom: 16px;">🎯</div>
+          <h3 style="font-size: 18px; margin-bottom: 8px;">Quality First</h3>
+          <p style="color: var(--text2); font-size: 14px;">We only stock authentic products from verified sources.</p>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; transition: all 0.3s ease; cursor: pointer; animation: fadeInUp 0.6s ease-out; animation-delay: 0.1s;">
+          <div style="font-size: 48px; margin-bottom: 16px;">💰</div>
+          <h3 style="font-size: 18px; margin-bottom: 8px;">Best Prices</h3>
+          <p style="color: var(--text2); font-size: 14px;">Competitive pricing and regular deals ensure great value.</p>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; transition: all 0.3s ease; cursor: pointer; animation: fadeInUp 0.6s ease-out; animation-delay: 0.2s;">
+          <div style="font-size: 48px; margin-bottom: 16px;">🤝</div>
+          <h3 style="font-size: 18px; margin-bottom: 8px;">Customer Care</h3>
+          <p style="color: var(--text2); font-size: 14px;">Your satisfaction is our priority. We're always here to help.</p>
+        </div>
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; transition: all 0.3s ease; cursor: pointer; animation: fadeInUp 0.6s ease-out; animation-delay: 0.3s;">
+          <div style="font-size: 48px; margin-bottom: 16px;">🚀</div>
+          <h3 style="font-size: 18px; margin-bottom: 8px;">Innovation</h3>
+          <p style="color: var(--text2); font-size: 14px;">Always improving to serve you better.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEAM -->
+    <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 48px; text-align: center;">
+      <h2 style="font-size: 32px; margin-bottom: 12px;">Meet Our Team</h2>
+      <p style="color: var(--text2); margin-bottom: 48px; max-width: 500px; margin-left: auto; margin-right: auto;">A passionate group dedicated to making online shopping in Pakistan better.</p>
+      <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+        <div style="animation: zoomIn 0.6s ease-out;">
+          <div style="font-size: 60px; margin-bottom: 12px;">👨‍💼</div>
+          <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Founder & CEO</h4>
+          <p style="color: var(--text3); font-size: 12px;">Leading with vision</p>
+        </div>
+        <div style="animation: zoomIn 0.6s ease-out; animation-delay: 0.1s;">
+          <div style="font-size: 60px; margin-bottom: 12px;">👩‍💻</div>
+          <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Tech Lead</h4>
+          <p style="color: var(--text3); font-size: 12px;">Building the platform</p>
+        </div>
+        <div style="animation: zoomIn 0.6s ease-out; animation-delay: 0.2s;">
+          <div style="font-size: 60px; margin-bottom: 12px;">📊</div>
+          <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Ops Manager</h4>
+          <p style="color: var(--text3); font-size: 12px;">Ensuring smooth operations</p>
+        </div>
+        <div style="animation: zoomIn 0.6s ease-out; animation-delay: 0.3s;">
+          <div style="font-size: 60px; margin-bottom: 12px;">🤳</div>
+          <h4 style="font-size: 14px; font-weight: 700; margin-bottom: 4px;">Community Lead</h4>
+          <p style="color: var(--text3); font-size: 12px;">Engaging with you</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section style="background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%); padding: 60px 5%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); text-align: center;">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="font-size: 32px; margin-bottom: 16px;">Start Shopping Today</h2>
+    <p style="color: var(--text2); font-size: 16px; margin-bottom: 32px;">Join thousands of happy customers enjoying quality products at great prices.</p>
+    <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+      <a href="index.html" style="text-decoration: none;"><button class="btn-primary">Explore Products ↗</button></a>
+      <button class="btn-outline" onclick="showToast('Opening Instagram...')">Follow on Instagram</button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section style="padding: 60px 5%;">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <h2 style="text-align: center; font-size: 32px; margin-bottom: 48px;">Get in Touch</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;">
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; animation: zoomIn 0.6s ease-out;">
+        <div style="font-size: 40px; margin-bottom: 16px;">📧</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Email</h3>
+        <p style="color: var(--text2); font-size: 14px;">hello@techsquare.pk</p>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; animation: zoomIn 0.6s ease-out; animation-delay: 0.1s;">
+        <div style="font-size: 40px; margin-bottom: 16px;">💬</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">WhatsApp</h3>
+        <p style="color: var(--text2); font-size: 14px;">+92 (XXX) XXX-XXXX</p>
+      </div>
+      <div style="background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; animation: zoomIn 0.6s ease-out; animation-delay: 0.2s;">
+        <div style="font-size: 40px; margin-bottom: 16px;">📍</div>
+        <h3 style="font-size: 16px; font-weight: 700; margin-bottom: 8px;">Address</h3>
+        <p style="color: var(--text2); font-size: 14px;">Karachi, Pakistan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo">Tech<span>Square</span></span>
+        <p class="footer-desc">Pakistan's trusted online store for quality products and great deals.</p>
+        <div class="footer-socials">
+          <div class="social-btn" onclick="showToast('Instagram')">📸</div>
+          <div class="social-btn" onclick="showToast('WhatsApp')">💬</div>
+          <div class="social-btn" onclick="showToast('Daraz')">🔶</div>
+          <div class="social-btn" onclick="showToast('TikTok')">🎵</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="electronics.html">Electronics</a></li>
+          <li><a href="fashion.html">Fashion</a></li>
+          <li><a href="index.html">All Products</a></li>
+          <li><a href="deals.html">Deals</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Order on Daraz</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Returns Policy</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">Daraz Store</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 TechSquare. All rights reserved.</div>
+      <div class="footer-daraz">In collaboration with <strong>Daraz Pakistan</strong> 🔶</div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>

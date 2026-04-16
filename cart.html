@@ -297,22 +297,7 @@
 
 <script src="script.js"></script>
 <script>
-// Sample products database
-const products = {
-  '1': { name: 'iPhone 15 Pro', price: 175000, emoji: '📱' },
-  '2': { name: 'Samsung Galaxy S24', price: 145000, emoji: '📱' },
-  '3': { name: 'iPad Air', price: 125000, emoji: '📱' },
-  '4': { name: 'MacBook Pro', price: 450000, emoji: '💻' },
-  '5': { name: 'Sony WH-1000XM5', price: 35000, emoji: '🎧' },
-  '6': { name: 'Apple Watch Series 9', price: 65000, emoji: '⌚' },
-};
-
 let cart = [];
-
-function loadCart() {
-  const savedCart = localStorage.getItem('cart');
-  carousel = savedCart ? JSON.parse(savedCart) : [];
-}
 
 function loadCart() {
   const savedCart = localStorage.getItem('cart');
@@ -337,16 +322,15 @@ function renderCart() {
   let subtotal = 0;
   
   cart.forEach((item, index) => {
-    const product = products[item.id] || { name: 'Unknown Product', price: 0, emoji: '📦' };
-    const itemTotal = product.price * item.quantity;
+    const itemTotal = (item.price || 0) * item.quantity;
     subtotal += itemTotal;
     
     const cartItemHTML = `
       <div class="cart-item">
-        <div class="cart-item-image">${product.emoji}</div>
+        <div class="cart-item-image">${item.emoji || '📦'}</div>
         <div class="cart-item-info">
-          <div class="item-name">${product.name}</div>
-          <div class="item-price">PKR ${product.price.toLocaleString()}</div>
+          <div class="item-name">${item.name || 'Product'}</div>
+          <div class="item-price">PKR ${(item.price || 0).toLocaleString()}</div>
           <div class="item-controls">
             <button class="qty-button" onclick="updateQuantity(${index}, -1)">−</button>
             <div class="qty-display">${item.quantity}</div>

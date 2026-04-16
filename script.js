@@ -1,5 +1,6 @@
 // Shared utilities for all pages
 let cartCount = 0;
+const API_BASE_URL = 'http://localhost:5000/api'; // Change this when deploying
 
 // Get current page name
 function getCurrentPage() {
@@ -20,11 +21,34 @@ function setActiveNavLink() {
   });
 }
 
-// Add to cart functionality
-function addToCart(e) {
+// Add to cart functionality - properly stores product data
+function addToCart(e, productId, productName, productPrice, productEmoji) {
   e.stopPropagation();
-  cartCount++;
-  document.getElementById('cartCount').textContent = cartCount;
+  
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  
+  // If product data provided, add proper product to cart
+  if (productId && productName && productPrice) {
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+      existingItem.quantity++;
+    } else {
+      cart.push({
+        id: productId,
+        name: productName,
+        price: parseFloat(productPrice),
+        emoji: productEmoji || '📦',
+        quantity: 1
+      });
+    }
+  } else {
+    // Fallback for old implementation
+    cartCount++;
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
   showToast('✓ Added to cart!');
 }
 
@@ -71,6 +95,14 @@ function setupWishlist() {
   });
 }
 
+function toggleWishlist(event) {
+  event.stopPropagation();
+  const btn = event.target;
+  const isLiked = btn.textContent === '🤍';
+  btn.textContent = isLiked ? '❤️' : '🤍';
+  showToast(isLiked ? '❤️ Added to wishlist!' : '💔 Removed from wishlist');
+}
+
 // Animate elements on scroll
 function animateOnScroll() {
   const observerOptions = {
@@ -98,31 +130,18 @@ document.addEventListener('DOMContentLoaded', () => {
   setupWishlist();
   animateOnScroll();
   checkUserAuth();
+  setupProductCards();
 });
 
 // Update cart count from localStorage
 function initializeCart() {
-  const savedCount = localStorage.getItem('cartCount');
-  if (savedCount) {
-    cartCount = parseInt(savedCount);
-    const cartCountEl = document.getElementById('cartCount');
-    if (cartCountEl) {
-      cartCountEl.textContent = cartCount;
-    }
+  const cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const totalItems = cart.reduce((sum, item) => sum + (item.quantity || 1), 0);
+  const cartCountEl = document.getElementById('cartCount');
+  if (cartCountEl) {
+    cartCountEl.textContent = totalItems;
   }
 }
-
-// Save cart count to localStorage
-function saveCart() {
-  localStorage.setItem('cartCount', cartCount.toString());
-}
-
-// Override addToCart to save
-const originalAddToCart = addToCart;
-window.addToCart = function(e) {
-  originalAddToCart(e);
-  saveCart();
-};
 
 initializeCart();
 
@@ -242,4 +261,39 @@ function addToCartProper(productId) {
   localStorage.setItem('cart', JSON.stringify(cart));
   updateCartCount();
   showToast('✓ Added to cart!');
+}
+
+// Navigate to product detail page
+function viewProduct(productId, productName, productPrice, productEmoji) {
+  const productData = {
+    id: productId,
+    name: productName,
+    price: productPrice,
+    emoji: productEmoji || '📦'
+  };
+  localStorage.setItem('currentProduct', JSON.stringify(productData));
+  window.location.href = 'product-detail.html';
+}
+
+// Setup product card click handlers
+function setupProductCards() {
+  const productCards = document.querySelectorAll('.prod-card');
+  
+  productCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+      // Don't navigate if clicking on buttons or wishlist
+      if (e.target.closest('.prod-add') || e.target.closest('.wishlist-btn')) {
+        return;
+      }
+      
+      // Get product data attributes or extract from card content
+      const brand = card.querySelector('.prod-brand')?.textContent || 'Brand';
+      const name = card.querySelector('.prod-name')?.textContent || 'Product';
+      const price = card.querySelector('.prod-price')?.textContent.replace('Rs ', '').trim() || '0';
+      const emoji = card.querySelector('.prod-img')?.textContent.charAt(0) || '📦';
+      
+      const productId = Math.random(); // Simple ID for demo
+      viewProduct(productId, name, price.replace(/,/g, ''), emoji);
+    });
+  });
 }

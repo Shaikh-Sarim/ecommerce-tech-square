@@ -169,13 +169,6 @@
     <div class="back-home">
       <a href="index.html">← Back to Home</a>
     </div>
-    
-    <!-- Test Credentials Info -->
-    <div style="background: rgba(255,107,107,0.1); border-left: 3px solid var(--accent); padding: 12px; border-radius: 4px; margin-top: 20px; font-size: 12px; color: var(--text2);">
-      <strong>Test Account:</strong><br>
-      Email: customer@techsquare.pk<br>
-      Password: customer123
-    </div>
   </div>
 </div>
 
@@ -193,31 +186,46 @@ function handleLoginSubmit(event) {
   btn.textContent = 'Signing in...';
   btn.disabled = true;
   
-  // Simulate API call
-  setTimeout(() => {
-    const testEmail = 'customer@techsquare.pk';
-    const testPassword = 'customer123';
-    
-    if (email === testEmail && password === testPassword) {
-      // Store user data
-      localStorage.setItem('user', JSON.stringify({
-        id: 1,
-        email: email,
-        first_name: 'Customer',
-        role: 'customer'
-      }));
-      localStorage.setItem('token', 'test-token-123');
-      
-      showToast('✅ Login successful!');
-      setTimeout(() => {
-        window.location.href = 'index.html';
-      }, 1000);
-    } else {
-      showToast('❌ Invalid credentials. Use test account above.');
+  // Call backend API
+  fetch('http://localhost:5000/api/auth/login', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email,
+      password
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.error) {
+      showToast('❌ ' + data.error);
       btn.textContent = originalText;
       btn.disabled = false;
+      return;
     }
-  }, 500);
+    
+    // Save user and token
+    localStorage.setItem('user', JSON.stringify(data.user));
+    localStorage.setItem('token', data.token);
+    
+    showToast('✅ Logged in successfully!');
+    setTimeout(() => {
+      // Redirect to admin panel if user is admin
+      if (data.user.role === 'admin') {
+        window.location.href = 'admin.html';
+      } else {
+        window.location.href = 'index.html';
+      }
+    }, 1000);
+  })
+  .catch(error => {
+    console.error('Login error:', error);
+    showToast('❌ Login failed. Make sure backend is running at http://localhost:5000');
+    btn.textContent = originalText;
+    btn.disabled = false;
+  });
 }
 </script>
 

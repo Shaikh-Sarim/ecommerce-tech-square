@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details - TechSquare</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .breadcrumb {
+      background: var(--surface);
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    
+    .breadcrumb a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 5px;
+    }
+    
+    .product-detail-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+    
+    .product-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      margin-bottom: 60px;
+    }
+    
+    .product-image {
+      background: linear-gradient(135deg, var(--accent)20, #ff6b9d20);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 60px;
+      text-align: center;
+      font-size: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 400px;
+      animation: slideInUp 0.6s ease-out;
+    }
+    
+    .product-info {
+      animation: slideInUp 0.6s ease-out 0.1s both;
+    }
+    
+    .product-brand {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    
+    .product-name {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+    
+    .product-rating .stars {
+      color: #ffb800;
+    }
+    
+    .product-rating .count {
+      color: var(--text2);
+    }
+    
+    .product-price {
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    
+    .product-old-price {
+      font-size: 20px;
+      color: var(--text2);
+      text-decoration: line-through;
+      margin-bottom: 30px;
+    }
+    
+    .product-description {
+      color: var(--text2);
+      font-size: 16px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+    }
+    
+    .product-specs {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .spec-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+    }
+    
+    .spec-item:last-child {
+      border: none;
+    }
+    
+    .spec-label {
+      color: var(--text2);
+    }
+    
+    .spec-value {
+      font-weight: 600;
+      color: var(--text1);
+    }
+    
+    .product-actions {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .btn-add-cart {
+      flex: 1;
+      padding: 16px;
+      background: linear-gradient(135deg, var(--accent), #ff6b9d);
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .btn-add-cart:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(255, 107, 107, 0.3);
+    }
+    
+    .btn-wishlist {
+      width: 50px;
+      height: 50px;
+      border: 1px solid var(--border);
+      background: transparent;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 24px;
+      transition: 0.3s;
+    }
+    
+    .btn-wishlist:hover {
+      border-color: var(--accent);
+      background: var(--accent)20;
+    }
+    
+    .product-availability {
+      background: var(--success)20;
+      color: var(--success);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    
+    .reviews-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 60px;
+    }
+    
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+    
+    .review-header h2 {
+      font-size: 24px;
+      margin: 0;
+    }
+    
+    .review-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    
+    .stat-box {
+      text-align: center;
+    }
+    
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    
+    .stat-label {
+      color: var(--text2);
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    
+    .reviews-list {
+      display: grid;
+      gap: 20px;
+    }
+    
+    .review-card {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    
+    .review-header-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 15px;
+    }
+    
+    .review-author {
+      font-weight: 600;
+      color: var(--text1);
+    }
+    
+    .review-date {
+      color: var(--text2);
+      font-size: 12px;
+    }
+    
+    .review-rating {
+      color: #ffb800;
+      font-size: 14px;
+    }
+    
+    .review-text {
+      color: var(--text2);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+    
+    .related-products {
+      margin-bottom: 60px;
+    }
+    
+    .section-header {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+    
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .related-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    
+    .related-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-5px);
+    }
+    
+    .related-image {
+      background: linear-gradient(135deg, var(--accent)20, #ff6b9d20);
+      padding: 40px;
+      text-align: center;
+      font-size: 80px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .related-body {
+      padding: 15px;
+    }
+    
+    .related-name {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+    
+    .related-price {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    
+    @media (max-width: 768px) {
+      .product-main {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+      
+      .product-image {
+        min-height: 300px;
+        font-size: 120px;
+      }
+      
+      .review-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="breadcrumb">
+  <a href="index.html">Home</a> / <span id="breadcrumbName">Product</span>
+</div>
+
+<div class="product-detail-container">
+  <!-- Product Main Section -->
+  <div class="product-main">
+    <div class="product-image" id="productImage">📦</div>
+    
+    <div class="product-info">
+      <div class="product-brand" id="productBrand">Brand</div>
+      <h1 class="product-name" id="productName">Product Name</h1>
+      
+      <div class="product-rating">
+        <span class="stars">★★★★★</span>
+        <span class="count">(4.8 • 214 reviews)</span>
+      </div>
+      
+      <div class="product-price" id="productPrice">PKR 0</div>
+      <div class="product-old-price" id="productOldPrice" style="display: none;"></div>
+      
+      <div class="product-availability">✓ In Stock • Ships in 2-3 Days</div>
+      
+      <p class="product-description" id="productDescription">
+        Premium quality product with excellent build and performance. Perfect for everyday use.
+      </p>
+      
+      <div class="product-specs">
+        <div class="spec-item">
+          <span class="spec-label">Category</span>
+          <span class="spec-value" id="specCategory">Electronics</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Warranty</span>
+          <span class="spec-value">1 Year</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Delivery</span>
+          <span class="spec-value">Free Nationwide</span>
+        </div>
+        <div class="spec-item">
+          <span class="spec-label">Return Policy</span>
+          <span class="spec-value">7 Days Returns</span>
+        </div>
+      </div>
+      
+      <div class="product-actions">
+        <button class="btn-add-cart" id="addCartBtn" onclick="addProductToCart()">🛒 Add to Cart</button>
+        <button class="btn-wishlist" onclick="toggleWishlist()">🤍</button>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Reviews Section -->
+  <div class="reviews-section">
+    <div class="review-header">
+      <h2>Customer Reviews</h2>
+    </div>
+    
+    <div class="review-stats">
+      <div class="stat-box">
+        <div class="stat-number">4.8</div>
+        <div class="stat-label">Average Rating</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">214</div>
+        <div class="stat-label">Total Reviews</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-number">98%</div>
+        <div class="stat-label">Recommend</div>
+      </div>
+    </div>
+    
+    <div class="reviews-list" id="reviewsList">
+      <div class="review-card">
+        <div class="review-header-card">
+          <div>
+            <div class="review-author">Ahmed Hassan</div>
+            <div class="review-date">2 days ago</div>
+          </div>
+          <div class="review-rating">★★★★★</div>
+        </div>
+        <p class="review-text">Excellent product! Quality is outstanding and delivery was super fast. Highly recommended to everyone.</p>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-header-card">
+          <div>
+            <div class="review-author">Zara Khan</div>
+            <div class="review-date">1 week ago</div>
+          </div>
+          <div class="review-rating">★★★★☆</div>
+        </div>
+        <p class="review-text">Great product overall. Battery life could be better but it's still very good. Price is fair.</p>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-header-card">
+          <div>
+            <div class="review-author">Ali Raza</div>
+            <div class="review-date">2 weeks ago</div>
+          </div>
+          <div class="review-rating">★★★★★</div>
+        </div>
+        <p class="review-text">Best purchase I've made recently. Worth every penny. Customer service was helpful too.</p>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Related Products -->
+  <div class="related-products">
+    <h2 class="section-header">Related Products</h2>
+    <div class="related-grid" id="relatedProducts">
+      <div class="related-card" onclick="viewProduct(2, 'Apple Watch Series 9', '95000', '⌚')">
+        <div class="related-image">⌚</div>
+        <div class="related-body">
+          <div class="related-name">Apple Watch Series 9</div>
+          <div class="related-price">PKR 95,000</div>
+        </div>
+      </div>
+      
+      <div class="related-card" onclick="viewProduct(3, 'iPad Air', '125000', '📱')">
+        <div class="related-image">📱</div>
+        <div class="related-body">
+          <div class="related-name">iPad Air</div>
+          <div class="related-price">PKR 125,000</div>
+        </div>
+      </div>
+      
+      <div class="related-card" onclick="viewProduct(4, 'MacBook Pro', '450000', '💻')">
+        <div class="related-image">💻</div>
+        <div class="related-body">
+          <div class="related-name">MacBook Pro</div>
+          <div class="related-price">PKR 450,000</div>
+        </div>
+      </div>
+      
+      <div class="related-card" onclick="viewProduct(5, 'Sony WH-1000XM5', '48000', '🎧')">
+        <div class="related-image">🎧</div>
+        <div class="related-body">
+          <div class="related-name">Sony WH-1000XM5</div>
+          <div class="related-price">PKR 48,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+function loadProductDetail() {
+  const product = JSON.parse(localStorage.getItem('currentProduct'));
+  
+  if (!product) {
+    window.location.href = 'index.html';
+    return;
+  }
+  
+  // Update page content
+  document.getElementById('breadcrumbName').textContent = product.name;
+  document.getElementById('productImage').textContent = product.emoji || '📦';
+  document.getElementById('productBrand').textContent = product.brand || 'TechSquare';
+  document.getElementById('productName').textContent = product.name;
+  document.getElementById('productPrice').textContent = `PKR ${parseInt(product.price).toLocaleString()}`;
+  document.getElementById('productDescription').textContent = 
+    product.description || 'Premium quality product with excellent build and performance. Perfect for everyday use.';
+  document.getElementById('specCategory').textContent = product.category || 'Electronics';
+}
+
+function addProductToCart() {
+  const product = JSON.parse(localStorage.getItem('currentProduct'));
+  
+  if (!product) {
+    showToast('❌ Product not found');
+    return;
+  }
+  
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const existingItem = cart.find(item => item.id === product.id);
+  
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({
+      id: product.id,
+      name: product.name,
+      price: parseFloat(product.price),
+      emoji: product.emoji || '📦',
+      quantity: 1
+    });
+  }
+  
+  localStorage.setItem('cart', JSON.stringify(cart));
+  updateCartCount();
+  showToast('✅ Added to cart!');
+  
+  // Update button state
+  const btn = document.getElementById('addCartBtn');
+  const originalText = btn.textContent;
+  btn.textContent = '✅ Added!';
+  setTimeout(() => {
+    btn.textContent = originalText;
+  }, 1500);
+}
+
+function toggleWishlist() {
+  const btn = event.target;
+  const isLiked = btn.textContent === '🤍';
+  btn.textContent = isLiked ? '❤️' : '🤍';
+  showToast(isLiked ? '❤️ Added to wishlist!' : '💔 Removed from wishlist');
+}
+
+// Load product details on page load
+document.addEventListener('DOMContentLoaded', loadProductDetail);
+</script>
+
+</body>
+</html>

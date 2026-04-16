@@ -235,24 +235,44 @@ function handleSignupSubmit(event) {
   btn.textContent = 'Creating account...';
   btn.disabled = true;
   
-  // Simulate API call
-  setTimeout(() => {
-    // Store user data
-    localStorage.setItem('user', JSON.stringify({
-      id: 2,
-      email: email,
+  // Call backend API
+  fetch('http://localhost:5000/api/auth/signup', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      email,
+      password,
       first_name: firstName,
       last_name: lastName,
-      phone: phone,
-      role: 'customer'
-    }));
-    localStorage.setItem('token', 'test-token-' + Date.now());
+      phone
+    })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.error) {
+      showToast('❌ ' + data.error);
+      btn.textContent = originalText;
+      btn.disabled = false;
+      return;
+    }
+    
+    // Save user and token
+    localStorage.setItem('user', JSON.stringify(data.user));
+    localStorage.setItem('token', data.token);
     
     showToast('✅ Account created successfully!');
     setTimeout(() => {
       window.location.href = 'index.html';
     }, 1000);
-  }, 500);
+  })
+  .catch(error => {
+    console.error('Signup error:', error);
+    showToast('❌ Failed to create account. Make sure backend is running on http://localhost:5000');
+    btn.textContent = originalText;
+    btn.disabled = false;
+  });
 }
 </script>
 
